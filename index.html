@@ -232,13 +232,15 @@
     </div>
 
     <script>
-        // Get the blocked URL from the query parameter
+        // Get the blocked URL from the query parameter or referrer
         function getBlockedURL() {
             const urlParams = new URLSearchParams(window.location.search);
             const blockedURL = urlParams.get('url');
             
             if (blockedURL) {
                 document.getElementById('blocked-url').textContent = decodeURIComponent(blockedURL);
+            } else if (document.referrer) {
+                document.getElementById('blocked-url').textContent = document.referrer;
             } else {
                 document.getElementById('blocked-url').textContent = 'URL not specified';
             }
